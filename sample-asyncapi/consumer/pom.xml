@@ -17,8 +17,7 @@
     <name>Sample AsyncAPI — Consumer</name>
 
     <properties>
-        <!-- stubborn-openapi-validator is built for Java 25 -->
-        <java.version>25</java.version>
+        <java.version>17</java.version>
         <!-- Kafka record keys and tombstones need the version after 0.2.4 -->
         <stubborn-contract.version>0.2.5-SNAPSHOT</stubborn-contract.version>
         <!-- AsyncAPI support: the version after 0.3.0 -->

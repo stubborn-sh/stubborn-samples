@@ -25,7 +25,7 @@ toc::[]
 |Compacted Kafka topic: record keys, tombstones, key matchers, and one trigger publishing several records (`metadata.kafka.outputMessage`)
 
 |link:sample-asyncapi[sample-asyncapi]
-|Kafka contracts from an AsyncAPI 3 document (`x-contracts`), and hand-written contracts checked against it — Java 25
+|Kafka contracts from an AsyncAPI 3 document (`x-contracts`), and hand-written contracts checked against it
 
 |link:sample-stream[sample-stream]
 |Spring Cloud Stream with explicit channel configuration

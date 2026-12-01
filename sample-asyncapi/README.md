@@ -59,7 +59,6 @@ Kafka runs embedded (`@EmbeddedKafka`); no container runtime is needed.
 
 ## Notes
 
-- **Java 25**: `stubborn-openapi-validator` is built for Java 25.
 - Needs Stubborn Contract **0.2.5** or later (Kafka keys and tombstones) and
   `stubborn-openapi-validator` **0.3.1** or later (AsyncAPI); until they are released the
   sample uses their snapshots. `scripts/set-samples-version.sh` only moves the Stubborn
