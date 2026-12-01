@@ -17,6 +17,8 @@ jobs:
           - sample-http
           - sample-messaging
           - sample-kafka
+          - sample-kafka-compacted
+          - sample-asyncapi
           - sample-rest-assured
           - sample-webflux
           - sample-stream

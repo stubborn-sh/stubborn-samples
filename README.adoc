@@ -21,6 +21,12 @@ toc::[]
 |link:sample-kafka[sample-kafka]
 |Messaging contracts via Apache Kafka
 
+|link:sample-kafka-compacted[sample-kafka-compacted]
+|Compacted Kafka topic: record keys, tombstones, key matchers, and one trigger publishing several records (`metadata.kafka.outputMessage`)
+
+|link:sample-asyncapi[sample-asyncapi]
+|Kafka contracts from an AsyncAPI 3 document (`x-contracts`), and hand-written contracts checked against it
+
 |link:sample-stream[sample-stream]
 |Spring Cloud Stream with explicit channel configuration
 
@@ -70,7 +76,7 @@ toc::[]
 
 == Building
 
-Most samples support both Maven and Gradle; `sample-compatibility` is Maven-only.
+Most samples support both Maven and Gradle; `sample-compatibility`, `sample-kafka-compacted` and `sample-asyncapi` are Maven-only.
 
 [source,bash]
 ----

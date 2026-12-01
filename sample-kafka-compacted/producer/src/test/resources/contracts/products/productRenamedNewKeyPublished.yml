@@ -1,0 +1,15 @@
+description: >
+  Renaming a product publishes the product under its new SKU (after the tombstone for the
+  old one, see productRenamedOldKeyDeleted).
+label: product_renamed_new_key_published
+input:
+  triggeredBy: renameProduct()
+outputMessage:
+  sentTo: product.events
+  body:
+    sku: SKU-1004
+    name: Tea cup
+metadata:
+  kafka:
+    outputMessage:
+      key: SKU-1004

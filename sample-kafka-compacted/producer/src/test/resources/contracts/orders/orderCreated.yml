@@ -1,0 +1,16 @@
+description: >
+  An order is published under an order id the producer generates. The generated test
+  accepts any UUID key (keyMatcher); the stub is sent with the concrete key.
+label: order_created
+input:
+  triggeredBy: createOrder()
+outputMessage:
+  sentTo: order.events
+  body:
+    status: CREATED
+metadata:
+  kafka:
+    outputMessage:
+      key: 3f2b6c1e-8d4a-4f7b-9c2e-1a5d6e7f8a9b
+      keyMatcher:
+        predefined: uuid

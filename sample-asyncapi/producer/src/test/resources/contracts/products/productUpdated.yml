@@ -1,0 +1,18 @@
+description: >
+  Written by hand, next to the contracts converted from asyncapi.yaml.
+  ContractsMatchAsyncApiTest checks it against that document: the topic, the key (the
+  ProductKey pattern), the body (the Product schema) and the eventType header.
+label: product_updated
+input:
+  triggeredBy: updateProduct()
+outputMessage:
+  sentTo: product.events
+  headers:
+    eventType: PRODUCT_UPSERTED
+  body:
+    sku: SKU-2003
+    name: Espresso cup
+metadata:
+  kafka:
+    outputMessage:
+      key: SKU-2003
