@@ -1,0 +1,115 @@
+asyncapi: 3.0.0
+info:
+  title: Product events
+  version: 1.0.0
+  description: >
+    The current state of each product, on a compacted topic keyed by SKU. The x-contracts
+    on the operation and its messages are turned into messaging contracts by
+    stubborn-openapi-validator, on the Stubborn Contract plugin's classpath.
+channels:
+  product.events:
+    address: product.events
+    messages:
+      ProductRecord:
+        $ref: '#/components/messages/ProductRecord'
+      ProductTombstone:
+        $ref: '#/components/messages/ProductTombstone'
+    bindings:
+      kafka:
+        topicConfiguration:
+          cleanup.policy:
+            - compact
+        bindingVersion: 0.5.0
+operations:
+  publishProductEvents:
+    action: send
+    channel:
+      $ref: '#/channels/product.events'
+    messages:
+      - $ref: '#/channels/product.events/messages/ProductRecord'
+      - $ref: '#/channels/product.events/messages/ProductTombstone'
+    # one contract per entry; the entry with the same contractId on a message gives the
+    # message's key, headers and body
+    x-contracts:
+      - contractId: 1
+        name: productCreated
+        label: product_created
+        triggeredBy: createProduct()
+      - contractId: 2
+        name: productDeleted
+        label: product_deleted
+        triggeredBy: deleteProduct()
+components:
+  messages:
+    ProductRecord:
+      name: ProductRecord
+      contentType: application/json
+      traits:
+        - $ref: '#/components/messageTraits/ProductEventHeaders'
+      payload:
+        # an OpenAPI schema, as the REST API would use it
+        schemaFormat: application/vnd.oai.openapi;version=3.0.0
+        schema:
+          $ref: '#/components/schemas/Product'
+      bindings:
+        kafka:
+          key:
+            $ref: '#/components/schemas/ProductKey'
+          bindingVersion: 0.5.0
+      x-contracts:
+        # key -> the contract's metadata.kafka.outputMessage.key
+        - contractId: 1
+          key: SKU-2001
+          headers:
+            eventType: PRODUCT_UPSERTED
+          body:
+            sku: SKU-2001
+            name: Coffee mug
+    ProductTombstone:
+      name: ProductTombstone
+      traits:
+        - $ref: '#/components/messageTraits/ProductEventHeaders'
+      # a null payload: the contracts of this message are tombstones
+      payload:
+        type: 'null'
+      bindings:
+        kafka:
+          key:
+            $ref: '#/components/schemas/ProductKey'
+          bindingVersion: 0.5.0
+      x-contracts:
+        - contractId: 2
+          key: SKU-2002
+          headers:
+            eventType: PRODUCT_DELETED
+  messageTraits:
+    ProductEventHeaders:
+      headers:
+        type: object
+        required:
+          - eventType
+        properties:
+          eventType:
+            type: string
+            enum:
+              - PRODUCT_UPSERTED
+              - PRODUCT_DELETED
+  schemas:
+    ProductKey:
+      type: string
+      pattern: '^SKU-[0-9]+$'
+      example: SKU-2001
+    Product:
+      type: object
+      required:
+        - sku
+        - name
+      properties:
+        sku:
+          type: string
+          pattern: '^SKU-[0-9]+$'
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true

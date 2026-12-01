@@ -1,0 +1,14 @@
+description: A product is published under its SKU, the record key of the compacted topic.
+label: product_created
+input:
+  triggeredBy: createProduct()
+outputMessage:
+  sentTo: product.events
+  body:
+    sku: SKU-1001
+    name: Coffee mug
+metadata:
+  kafka:
+    outputMessage:
+      # the generated test only checks the record with this key; the stub is sent with it
+      key: SKU-1001

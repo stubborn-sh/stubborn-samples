@@ -1,0 +1,14 @@
+description: >
+  Renaming a product changes its key, so one trigger publishes two records. This contract
+  covers the first, a tombstone for the old SKU; productRenamedNewKeyPublished covers the
+  second.
+label: product_renamed_old_key_deleted
+input:
+  triggeredBy: renameProduct()
+outputMessage:
+  sentTo: product.events
+metadata:
+  kafka:
+    outputMessage:
+      key: SKU-1003
+      tombstone: true

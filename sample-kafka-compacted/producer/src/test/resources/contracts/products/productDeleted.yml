@@ -1,0 +1,12 @@
+description: Deleting a product publishes a tombstone, its key with a null value.
+label: product_deleted
+input:
+  triggeredBy: deleteProduct()
+outputMessage:
+  sentTo: product.events
+  # no body: a tombstone has a null value
+metadata:
+  kafka:
+    outputMessage:
+      key: SKU-1002
+      tombstone: true
