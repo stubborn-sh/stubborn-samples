@@ -45,13 +45,17 @@ jobs:
       # file in the repository, so the whole matrix shared one entry holding only the
       # dependencies of the job that saved it first, and every other sample downloaded its
       # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
-      # left out, so a snapshot is never served stale from the cache.
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
       - name: Cache Maven dependencies
         uses: actions/cache@v4
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
           key: maven-${{ matrix.sample }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
           restore-keys: |
             maven-${{ matrix.sample }}-
@@ -131,13 +135,17 @@ jobs:
       # file in the repository, so the whole matrix shared one entry holding only the
       # dependencies of the job that saved it first, and every other sample downloaded its
       # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
-      # left out, so a snapshot is never served stale from the cache.
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
       - name: Cache Maven dependencies
         uses: actions/cache@v4
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
           key: maven-boot-${{ matrix.boot }}-${{ matrix.sample }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
           restore-keys: |
             maven-boot-${{ matrix.boot }}-${{ matrix.sample }}-
@@ -196,7 +204,9 @@ jobs:
       # file in the repository, so the whole matrix shared one entry holding only the
       # dependencies of the job that saved it first, and every other sample downloaded its
       # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
-      # left out, so a snapshot is never served stale from the cache.
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
       - name: Cache Gradle dependencies
         uses: actions/cache@v4
         with:
@@ -259,13 +269,17 @@ jobs:
       # file in the repository, so the whole matrix shared one entry holding only the
       # dependencies of the job that saved it first, and every other sample downloaded its
       # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
-      # left out, so a snapshot is never served stale from the cache.
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
       - name: Cache Maven dependencies
         uses: actions/cache@v4
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            sample-compatibility/**/.mvn/wrapper/maven-wrapper.jar
           key: maven-sample-compatibility-${{ hashFiles('sample-compatibility/**/pom.xml') }}
           restore-keys: |
             maven-sample-compatibility-
@@ -323,13 +337,17 @@ jobs:
       # file in the repository, so the whole matrix shared one entry holding only the
       # dependencies of the job that saved it first, and every other sample downloaded its
       # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
-      # left out, so a snapshot is never served stale from the cache.
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
       - name: Cache Maven dependencies
         uses: actions/cache@v4
         with:
           path: |
             ~/.m2/repository
             !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
           key: maven-${{ matrix.sample }}-java-${{ matrix.java }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
           restore-keys: |
             maven-${{ matrix.sample }}-java-${{ matrix.java }}-
