@@ -40,7 +40,25 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: maven
+
+      # One cache per job and sample: setup-java's built-in cache is keyed on every build
+      # file in the repository, so the whole matrix shared one entry holding only the
+      # dependencies of the job that saved it first, and every other sample downloaded its
+      # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
+          key: maven-${{ matrix.sample }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
+          restore-keys: |
+            maven-${{ matrix.sample }}-
 
       - name: Build producer (Maven)
         if: hashFiles(format('{0}/producer/pom.xml', matrix.sample)) != ''
@@ -107,12 +125,31 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: maven
 
       # Boot's version cannot be a property here: spring-boot-starter-parent is the POM
       # parent, a parent version has to be a literal, and its inherited dependencyManagement
       # beats an imported spring-boot-dependencies BOM, so a profile cannot retarget it
       # either. The rewrite lives and dies with this checkout.
+
+      # One cache per job and sample: setup-java's built-in cache is keyed on every build
+      # file in the repository, so the whole matrix shared one entry holding only the
+      # dependencies of the job that saved it first, and every other sample downloaded its
+      # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
+          key: maven-boot-${{ matrix.boot }}-${{ matrix.sample }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
+          restore-keys: |
+            maven-boot-${{ matrix.boot }}-${{ matrix.sample }}-
+
       - name: Repoint the samples at Spring Boot ${{ matrix.boot }}
         run: scripts/set-boot-version.sh ${{ matrix.boot }}
 
@@ -162,7 +199,23 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
+
+      # One cache per job and sample: setup-java's built-in cache is keyed on every build
+      # file in the repository, so the whole matrix shared one entry holding only the
+      # dependencies of the job that saved it first, and every other sample downloaded its
+      # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ matrix.sample }}-${{ hashFiles(format('{0}/**/*.gradle', matrix.sample), format('{0}/**/gradle-wrapper.properties', matrix.sample)) }}
+          restore-keys: |
+            gradle-${{ matrix.sample }}-
 
       - name: Build producer (Gradle)
         if: hashFiles(format('{0}/producer/build.gradle', matrix.sample)) != ''
@@ -211,7 +264,25 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: maven
+
+      # One cache per job and sample: setup-java's built-in cache is keyed on every build
+      # file in the repository, so the whole matrix shared one entry holding only the
+      # dependencies of the job that saved it first, and every other sample downloaded its
+      # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            sample-compatibility/**/.mvn/wrapper/maven-wrapper.jar
+          key: maven-sample-compatibility-${{ hashFiles('sample-compatibility/**/pom.xml') }}
+          restore-keys: |
+            maven-sample-compatibility-
 
       - name: SCC producer → install stubs
         working-directory: sample-compatibility/scc-to-stubborn/producer
@@ -261,7 +332,25 @@ jobs:
         with:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
-          cache: maven
+
+      # One cache per job and sample: setup-java's built-in cache is keyed on every build
+      # file in the repository, so the whole matrix shared one entry holding only the
+      # dependencies of the job that saved it first, and every other sample downloaded its
+      # own again - until Maven Central rate-limited the runs (HTTP 429). Snapshots are
+      # left out, so a snapshot is never served stale from the cache. For Maven, the
+      # wrapper's jar and Maven distribution are cached too: mvnw downloads both from
+      # Central, and a 429 there stops the build before it starts.
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            !~/.m2/repository/**/*-SNAPSHOT
+            ~/.m2/wrapper
+            ${{ matrix.sample }}/**/.mvn/wrapper/maven-wrapper.jar
+          key: maven-${{ matrix.sample }}-java-${{ matrix.java }}-${{ hashFiles(format('{0}/**/pom.xml', matrix.sample)) }}
+          restore-keys: |
+            maven-${{ matrix.sample }}-java-${{ matrix.java }}-
 
       - name: Build ${{ matrix.sample }} (Maven)
         working-directory: ${{ matrix.sample }}
